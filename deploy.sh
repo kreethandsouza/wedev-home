@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the site and uploads it to the Homedroid phone (~/www).
 # Only the files this site owns are replaced; other projects' folders
-# (e.g. ~/www/swaar) are left alone.
+# (e.g. ~/www/swarr) are left alone.
 set -euo pipefail
 HOST=192.168.1.41
 PORT=8022

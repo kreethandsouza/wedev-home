@@ -1,5 +1,5 @@
 // To add a project, add an object to this array. Nothing else needs to change.
-// Set `url` to a path like "/swaar/" for apps hosted on this same domain.
+// Set `url` to a path like "/swarr/" for apps hosted on this same domain.
 
 export type ProjectCategory =
   | 'AI & Machine Learning'
@@ -21,7 +21,7 @@ export type Project = {
   /** Path under /public, e.g. "/projects/swarr.png". Falls back to a pattern. */
   image?: string
   github?: string
-  /** Live demo. Relative ("/swaar/") or absolute. */
+  /** Live demo. Relative ("/swarr/") or absolute. */
   url?: string
 }
 
@@ -44,7 +44,7 @@ export const projects: Project[] = [
     status: 'Completed',
     tech: ['React', 'Vite', 'Tailwind', 'Google Drive API'],
     image: '/projects/swarr.png',
-    url: '/swaar/',
+    url: '/swarr/',
   },
   // ↓ Placeholders — replace or delete.
   {
