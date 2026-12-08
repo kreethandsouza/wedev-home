@@ -28,9 +28,11 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
             <a href={site.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-fg">
               <GithubIcon className="h-5 w-5" />
             </a>
-            <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-fg">
-              <LinkedinIcon className="h-5 w-5" />
-            </a>
+            {site.linkedin && (
+              <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-fg">
+                <LinkedinIcon className="h-5 w-5" />
+              </a>
+            )}
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -43,7 +45,7 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-line pt-6 text-xs text-mute sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {site.name}. Built by its developers.</p>
           <p>Designed &amp; Built with curiosity.</p>
         </div>
       </div>

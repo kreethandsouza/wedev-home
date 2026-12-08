@@ -13,6 +13,8 @@ export type ProjectStatus = 'Completed' | 'In Progress' | 'Experiment'
 
 export type Project = {
   slug: string
+  /** id of an entry in developers.ts */
+  developer: string
   name: string
   description: string
   category: ProjectCategory
@@ -37,6 +39,7 @@ export const projectCategories: ProjectCategory[] = [
 export const projects: Project[] = [
   {
     slug: 'swarr',
+    developer: 'kreethandsouza',
     name: 'Swarr',
     description:
       'A mobile-first music player that streams a shared Konkani song catalog straight from Google Drive, with playlists that follow your Google account.',
@@ -49,6 +52,7 @@ export const projects: Project[] = [
   // ↓ Placeholders — replace or delete.
   {
     slug: 'agent-orchestrator',
+    developer: 'kreethandsouza',
     name: 'Agent Orchestrator',
     description: 'Placeholder: a multi-agent workflow runner with tool calling and traceable steps.',
     category: 'Agentic AI',
@@ -57,6 +61,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'doc-rag',
+    developer: 'kreethandsouza',
     name: 'Doc Q&A (RAG)',
     description: 'Placeholder: ask questions over your own documents using retrieval-augmented generation.',
     category: 'AI & Machine Learning',
@@ -65,6 +70,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'api-toolkit',
+    developer: 'kreethandsouza',
     name: 'API Toolkit',
     description: 'Placeholder: a small REST service template with auth, validation and CI already wired up.',
     category: 'Backend Development',

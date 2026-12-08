@@ -1,6 +1,7 @@
 import { ArrowUpRight, ExternalLink } from 'lucide-react'
 import { GithubIcon } from './icons'
 import Thumb from './Thumb'
+import DeveloperTag from './DeveloperTag'
 import type { Project, ProjectStatus } from '@/data/projects'
 
 const statusStyle: Record<ProjectStatus, string> = {
@@ -40,7 +41,11 @@ export default function ProjectCard({ project: p }: { project: Project }) {
         </h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-sub">{p.description}</p>
 
-        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+        <div className="mt-4">
+          <DeveloperTag id={p.developer} />
+        </div>
+
+        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies">
           {p.tech.map((t) => (
             <li key={t} className="rounded-md border border-line px-2 py-0.5 font-mono text-[11px] text-sub">
               {t}

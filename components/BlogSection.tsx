@@ -6,6 +6,7 @@ import { ArrowUpRight, Clock } from 'lucide-react'
 import SectionHeading from './SectionHeading'
 import FilterBar from './FilterBar'
 import Reveal from './Reveal'
+import DeveloperTag from './DeveloperTag'
 import { blogCategories, formatDate, posts, readingTime, type BlogCategory, type Post } from '@/data/blog'
 
 function BlogCard({ post: p }: { post: Post }) {
@@ -36,7 +37,10 @@ function BlogCard({ post: p }: { post: Post }) {
           </Link>
         </h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-sub">{p.excerpt}</p>
-        <span className="mt-5 inline-flex items-center gap-1 text-sm text-sub transition-colors group-hover:text-fg">
+        <div className="mt-4">
+          <DeveloperTag id={p.developer} />
+        </div>
+        <span className="mt-4 inline-flex items-center gap-1 text-sm text-sub transition-colors group-hover:text-fg">
           Read Article
           <ArrowUpRight className="h-4 w-4 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </span>
@@ -47,7 +51,10 @@ function BlogCard({ post: p }: { post: Post }) {
 
 export default function BlogSection() {
   const [category, setCategory] = useState<BlogCategory | 'All'>('All')
-  const shown = posts.filter((p) => category === 'All' || p.category === category)
+  const [developer, setDeveloper] = useState('All')
+  const shown = posts.filter(
+    (p) => (category === 'All' || p.category === category) && (developer === 'All' || p.developer === developer),
+  )
 
   return (
     <section id="blog" className="py-28">
@@ -57,7 +64,13 @@ export default function BlogSection() {
           title="Thoughts & Notes"
           text="Things I've learned, technical concepts I've explored, and ideas worth sharing."
         />
-        <FilterBar options={blogCategories} active={category} onChange={setCategory} />
+        <FilterBar
+          options={blogCategories}
+          active={category}
+          onChange={setCategory}
+          developer={developer}
+          onDeveloper={setDeveloper}
+        />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {shown.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.06}>

@@ -1,15 +1,16 @@
 // Site-wide settings. Edit links here and they update everywhere.
 
 export const site = {
-  name: 'Kreethan',
+  name: 'wedev',
   domain: 'https://wedev.dpdns.org',
-  tagline: 'Building things. Exploring ideas.',
+  tagline: 'A developer community building and hosting things together.',
   description:
-    'Personal space of Kreethan — a software developer building intelligent applications, developer tools and experiments.',
-  availability: 'Available for interesting projects',
+    'wedev is a developer community: projects, tools and notes from developers, self-hosted on our own phones.',
+  availability: 'Open to new contributors',
   email: 'kreethandsouza123@gmail.com',
   github: 'https://github.com/kreethandsouza',
-  linkedin: 'https://www.linkedin.com/in/kreethandsouza',
+  // Optional; leave empty to hide LinkedIn links everywhere.
+  linkedin: '',
   // Optional: a Formspree-style endpoint (https://formspree.io). When set,
   // the contact form POSTs there; otherwise it opens the visitor's mail app.
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? '',

@@ -13,7 +13,7 @@ const floaters = [
   { text: '=> idea()', className: 'right-[30%] top-[16%] hidden lg:block', delay: '-3s' },
 ]
 
-const lines = ['Building things.', 'Exploring ideas.', 'Turning code into reality.']
+const lines = ['Build together.', 'Ship anything.', 'Own the stack.']
 
 export default function Hero() {
   const reduce = useReducedMotion()
@@ -45,7 +45,7 @@ export default function Hero() {
 
       <div className="container-page relative py-20">
         <motion.p {...item(0)} className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-mute">
-          Hello, I&apos;m {site.name.toUpperCase()}
+          A developer community
         </motion.p>
 
         <h1 className="max-w-4xl text-[clamp(2.5rem,7vw,5.5rem)] font-semibold leading-[1.02] tracking-tight">
@@ -61,8 +61,8 @@ export default function Hero() {
         </h1>
 
         <motion.p {...item(4)} className="mt-8 max-w-xl text-base leading-relaxed text-sub sm:text-lg">
-          I&apos;m a software developer interested in building intelligent applications, experimenting
-          with emerging technologies, and creating tools that solve real-world problems.
+          wedev is a community of developers sharing projects, tools and notes, all hosted on our own
+          phones. Browse what we&apos;ve built, or add yours.
         </motion.p>
 
         <motion.div {...item(5)} className="mt-10 flex flex-wrap items-center gap-3">
@@ -70,14 +70,14 @@ export default function Hero() {
             href="#projects"
             className="group inline-flex items-center gap-2 rounded-lg bg-fg px-5 py-3 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"
           >
-            Explore My Projects
+            Explore Projects
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </a>
           <a
-            href="#contact"
+            href="#about"
             className="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-mute hover:bg-hover"
           >
-            Get In Touch
+            Contribute
           </a>
         </motion.div>
 
@@ -90,7 +90,8 @@ export default function Hero() {
           >
             <GithubIcon className="h-4 w-4" /> GitHub
           </a>
-          <a
+          {site.linkedin && (
+            <a
             href={site.linkedin}
             target="_blank"
             rel="noreferrer"
@@ -98,6 +99,7 @@ export default function Hero() {
           >
             <LinkedinIcon className="h-4 w-4" /> LinkedIn
           </a>
+          )}
         </motion.div>
       </div>
 

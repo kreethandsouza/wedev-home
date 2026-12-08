@@ -5,6 +5,8 @@ export type ToolCategory = 'Text' | 'Developer' | 'Media' | 'Productivity'
 
 export type Tool = {
   slug: string
+  /** id of an entry in developers.ts */
+  developer: string
   name: string
   description: string
   category: ToolCategory
@@ -20,6 +22,7 @@ export const toolCategories: ToolCategory[] = ['Developer', 'Text', 'Media', 'Pr
 export const tools: Tool[] = [
   {
     slug: 'json-formatter',
+    developer: 'kreethandsouza',
     name: 'JSON Formatter',
     description: 'Placeholder: paste messy JSON, get it validated and prettified.',
     category: 'Developer',
@@ -28,6 +31,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'regex-lab',
+    developer: 'kreethandsouza',
     name: 'Regex Lab',
     description: 'Placeholder: test patterns against sample text with live match highlighting.',
     category: 'Developer',
@@ -36,6 +40,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'image-squeezer',
+    developer: 'kreethandsouza',
     name: 'Image Squeezer',
     description: 'Placeholder: shrink images in the browser without uploading them anywhere.',
     category: 'Media',
@@ -44,6 +49,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'focus-timer',
+    developer: 'kreethandsouza',
     name: 'Focus Timer',
     description: 'Placeholder: a minimal pomodoro timer that lives in a browser tab.',
     category: 'Productivity',

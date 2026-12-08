@@ -18,6 +18,8 @@ export type Block =
 
 export type Post = {
   slug: string
+  /** id of an entry in developers.ts */
+  developer: string
   title: string
   excerpt: string
   /** ISO date, YYYY-MM-DD */
@@ -37,6 +39,7 @@ export const blogCategories: BlogCategory[] = [
 const rawPosts: Post[] = [
   {
     slug: 'building-swarr',
+    developer: 'kreethandsouza',
     title: 'Building Swarr: a music player with no backend',
     excerpt:
       'How a static web app streams thousands of songs from Google Drive, keeps playlists per user, and runs from a phone.',
@@ -45,7 +48,7 @@ const rawPosts: Post[] = [
     content: [
       {
         type: 'p',
-        text: 'Swarr plays a shared song catalog from Google Drive. There is no server of my own in the middle: the browser talks to Google directly, and the whole app is a folder of static files.',
+        text: 'Swarr plays a shared song catalog from Google Drive. There is no server in the middle: the browser talks to Google directly, and the whole app is a folder of static files.',
       },
       { type: 'h2', text: 'The catalog lives in a spreadsheet' },
       {
@@ -78,26 +81,32 @@ const rawPosts: Post[] = [
     ],
   },
   {
-    slug: 'why-this-site',
-    title: 'Why this site exists',
-    excerpt: 'A quick note on what lives here, how it is hosted, and how new projects get added.',
+    slug: 'welcome-to-wedev',
+    developer: 'kreethandsouza',
+    title: 'Welcome to wedev',
+    excerpt: 'What this community is, how it is hosted, and how to add your own project or post.',
     date: '2026-12-09',
     category: 'Learning & Experiments',
     content: [
       {
         type: 'p',
-        text: 'This is my own corner of the internet: projects, small tools and notes. It is served from a phone sitting at home, through a Cloudflare tunnel, as plain static files.',
+        text: 'wedev is a small community of developers who share what they build. Everything you see here is served from a phone sitting at home, through a Cloudflare tunnel, as plain static files.',
+      },
+      { type: 'h2', text: 'Why phones?' },
+      {
+        type: 'p',
+        text: 'A spare Android phone is a surprisingly capable server, costs nothing to run, and can be clustered with other phones as the community grows. It is also a good reminder that you do not need much infrastructure to put something real on the internet.',
       },
       { type: 'h2', text: 'Adding something new' },
       {
         type: 'p',
-        text: 'Every project lives in its own folder next to this page. Publishing one is: build it for its path, upload the folder, add an entry to the projects list.',
+        text: 'Every project lives in its own folder next to this page. To contribute, add yourself as a developer, then add an entry for your project, tool or post and open a pull request.',
       },
       {
         type: 'code',
         lang: 'ts',
         filename: 'data/projects.ts',
-        code: "{\n  slug: 'my-next-thing',\n  name: 'My Next Thing',\n  description: 'What it does, in a sentence.',\n  category: 'Experiments',\n  status: 'In Progress',\n  tech: ['TypeScript'],\n  url: '/my-next-thing/',\n}",
+        code: "{\n  slug: 'my-next-thing',\n  developer: 'your-handle',\n  name: 'My Next Thing',\n  description: 'What it does, in a sentence.',\n  category: 'Experiments',\n  status: 'In Progress',\n  tech: ['TypeScript'],\n  url: '/my-next-thing/',\n}",
       },
     ],
   },

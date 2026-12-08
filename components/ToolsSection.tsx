@@ -7,6 +7,7 @@ import type { ComponentType } from 'react'
 import SectionHeading from './SectionHeading'
 import FilterBar from './FilterBar'
 import { GithubIcon } from './icons'
+import DeveloperTag from './DeveloperTag'
 import { toolCategories, tools, type Tool, type ToolCategory } from '@/data/tools'
 
 const icons: Record<Tool['icon'], ComponentType<{ className?: string }>> = {
@@ -31,7 +32,10 @@ function ToolCard({ tool: t }: { tool: Tool }) {
       </div>
       <h3 className="text-base font-semibold text-fg">{t.name}</h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-sub">{t.description}</p>
-      <ul className="mt-4 flex flex-wrap gap-1.5">
+      <div className="mt-4">
+        <DeveloperTag id={t.developer} />
+      </div>
+      <ul className="mt-3 flex flex-wrap gap-1.5">
         {t.tech.map((s) => (
           <li key={s} className="rounded-md border border-line px-2 py-0.5 font-mono text-[11px] text-sub">
             {s}
@@ -71,7 +75,10 @@ function ToolCard({ tool: t }: { tool: Tool }) {
 
 export default function ToolsSection() {
   const [category, setCategory] = useState<ToolCategory | 'All'>('All')
-  const shown = tools.filter((t) => category === 'All' || t.category === category)
+  const [developer, setDeveloper] = useState('All')
+  const shown = tools.filter(
+    (t) => (category === 'All' || t.category === category) && (developer === 'All' || t.developer === developer),
+  )
 
   return (
     <section id="tools" className="relative border-y border-line bg-surface py-28">
@@ -90,7 +97,13 @@ export default function ToolsSection() {
           title="Tools & Utilities"
           text="Small tools, experiments, and utilities I've built to make everyday tasks easier."
         />
-        <FilterBar options={toolCategories} active={category} onChange={setCategory} />
+        <FilterBar
+          options={toolCategories}
+          active={category}
+          onChange={setCategory}
+          developer={developer}
+          onDeveloper={setDeveloper}
+        />
         <motion.ul layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <AnimatePresence mode="popLayout">
             {shown.map((t) => (

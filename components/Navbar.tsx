@@ -88,6 +88,7 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
             >
               <GithubIcon className="h-[18px] w-[18px]" />
             </a>
+            {site.linkedin && (
             <a
               href={site.linkedin}
               target="_blank"
@@ -97,6 +98,7 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
             >
               <LinkedinIcon className="h-[18px] w-[18px]" />
             </a>
+          )}
           </div>
 
           <span className="ml-3 hidden items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-sub xl:inline-flex">
@@ -163,9 +165,11 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
                 <a href={site.github} target="_blank" rel="noreferrer" aria-label="GitHub">
                   <GithubIcon className="h-6 w-6" />
                 </a>
-                <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                  <LinkedinIcon className="h-6 w-6" />
-                </a>
+                {site.linkedin && (
+                  <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                    <LinkedinIcon className="h-6 w-6" />
+                  </a>
+                )}
               </li>
               <li className="mt-6 text-xs text-mute">{site.availability}</li>
             </ul>

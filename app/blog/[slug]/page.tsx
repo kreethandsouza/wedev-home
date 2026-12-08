@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Clock } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PostBody from '@/components/PostBody'
+import DeveloperTag from '@/components/DeveloperTag'
 import ReadingProgress from '@/components/ReadingProgress'
 import { formatDate, getPost, posts, readingTime } from '@/data/blog'
 
@@ -50,7 +51,9 @@ export default async function PostPage({ params }: Props) {
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-mute">{post.category}</p>
             <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{post.title}</h1>
             <p className="mt-5 text-lg leading-relaxed text-sub">{post.excerpt}</p>
-            <div className="mt-6 flex items-center gap-3 text-sm text-mute">
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-mute">
+              <DeveloperTag id={post.developer} />
+              <span aria-hidden="true">·</span>
               <time dateTime={post.date}>{formatDate(post.date)}</time>
               <span aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1.5">

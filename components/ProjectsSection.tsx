@@ -10,15 +10,17 @@ import { projectCategories, projects, type ProjectCategory } from '@/data/projec
 export default function ProjectsSection() {
   const [category, setCategory] = useState<ProjectCategory | 'All'>('All')
   const [query, setQuery] = useState('')
+  const [developer, setDeveloper] = useState('All')
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase()
     return projects.filter(
       (p) =>
         (category === 'All' || p.category === category) &&
+        (developer === 'All' || p.developer === developer) &&
         (!q || [p.name, p.description, p.category, ...p.tech].some((s) => s.toLowerCase().includes(q))),
     )
-  }, [category, query])
+  }, [category, developer, query])
 
   return (
     <section id="projects" className="py-28">
@@ -34,6 +36,8 @@ export default function ProjectsSection() {
           onChange={setCategory}
           query={query}
           onQuery={setQuery}
+          developer={developer}
+          onDeveloper={setDeveloper}
           placeholder="Search projects…"
         />
 
