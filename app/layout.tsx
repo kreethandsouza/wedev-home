@@ -9,17 +9,17 @@ const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', dis
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
-  title: { default: `${site.name} — Developer`, template: `%s — ${site.name}` },
+  title: { default: 'wedev', template: '%s — wedev' },
   description: site.description,
   openGraph: {
-    title: `${site.name} — Developer`,
+    title: 'wedev',
     description: site.description,
     url: site.domain,
-    siteName: site.name,
+    siteName: 'wedev',
     images: ['/og-logo.png'],
     type: 'website',
   },
-  twitter: { card: 'summary', title: `${site.name} — Developer`, description: site.description },
+  twitter: { card: 'summary', title: 'wedev', description: site.description },
 }
 
 export const viewport: Viewport = { themeColor: '#080808', colorScheme: 'dark' }
